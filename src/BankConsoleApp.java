@@ -18,8 +18,8 @@ public class BankConsoleApp {
             System.out.println("3.Withdraw");
             System.out.println("4.Check Balance");
             System.out.println("5.Close Account");
-            System.out.println("6.Exit");
-
+            System.out.println("6.Transaction History");
+            System.out.println("7.Exit");
             System.out.print("Enter Choice : ");
             choice = sc.nextInt();
 
@@ -87,13 +87,12 @@ public class BankConsoleApp {
                         break;
 
                     case 6:
-
-                        System.out.println("Thank You");
-
+                        bank.showTransactions();
                         break;
-
+                    case 7:
+                        System.out.println("Thank You");
+                        break;
                     default:
-
                         System.out.println("Invalid Choice");
                 }
 
@@ -103,7 +102,7 @@ public class BankConsoleApp {
 
             }
 
-        } while (choice != 6);
+        } while (choice != 7);
 
         sc.close();
     }

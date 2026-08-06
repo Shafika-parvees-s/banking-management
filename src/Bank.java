@@ -1,9 +1,9 @@
 import java.util.HashMap;
-
+import java.util.ArrayList;
 public class Bank {
 
     HashMap<Integer, Account> accounts = new HashMap<>();
-
+private ArrayList<Transaction> transactions = new ArrayList<>();
     public void createAccount(int id, String name, double balance) {
 
         accounts.put(id, new Account(id, name, balance));
@@ -19,8 +19,8 @@ public class Bank {
 
         Account a = accounts.get(id);
 
-        a.setBalance(a.getBalance() + amount);
-
+        a.setBalance(a.getBalance() - amount);
+        transactions.add(new Transaction("Deposit", id, amount));
         System.out.println("Amount Deposited");
     }
 
@@ -37,7 +37,7 @@ public class Bank {
             throw new InsufficientFundsException("Insufficient Balance");
 
         a.setBalance(a.getBalance() - amount);
-
+        transactions.add(new Transaction("Withdraw", id, amount));
         System.out.println("Amount Withdrawn");
     }
 
@@ -60,4 +60,15 @@ public class Bank {
 
         System.out.println("Account Closed");
     }
+    public void showTransactions() {
+
+    if (transactions.isEmpty()) {
+        System.out.println("No Transactions Found");
+        return;
+    }
+
+    for (Transaction t : transactions) {
+        System.out.println(t);
+    }
+}
 }
