@@ -1,45 +1,40 @@
 import java.util.HashMap;
 import java.util.ArrayList;
 public class Bank {
-
     HashMap<Integer, Account> accounts = new HashMap<>();
-private ArrayList<Transaction> transactions = new ArrayList<>();
+    private ArrayList<Transaction> transactions = new ArrayList<>();
+    private Statementservice Statementservice = new Statementservice();
     public void createAccount(int id, String name, double balance) {
-
-        accounts.put(id, new Account(id, name, balance));
-
+        Account account = new Account(id, name, balance);
+        accounts.put(id, account);
+        Statementservice.addAccount(account);
         System.out.println("Account Created Successfully");
     }
-
-    public void deposit(int id, double amount)
-            throws AccountNotFoundException {
-
-        if (!accounts.containsKey(id))
-            throw new AccountNotFoundException("Account Not Found");
-
-        Account a = accounts.get(id);
-
-        a.setBalance(a.getBalance() - amount);
-        transactions.add(new Transaction("Deposit", id, amount));
-        System.out.println("Amount Deposited");
-    }
-
+        public void deposit(int id, double amount)
+        throws AccountNotFoundException {
+            if (!accounts.containsKey(id))
+                throw new AccountNotFoundException("Account Not Found");
+            Account a = accounts.get(id);
+            a.setBalance(a.getBalance() + amount);
+            Transaction transaction =new Transaction("Deposit", id, amount);
+            transactions.add(transaction);
+            Statementservice.addTransaction(transaction);
+            System.out.println("Amount Deposited");
+}
     public void withdraw(int id, double amount)
-            throws AccountNotFoundException,
-            InsufficientFundsException {
-
-        if (!accounts.containsKey(id))
-            throw new AccountNotFoundException("Account Not Found");
-
-        Account a = accounts.get(id);
-
-        if (amount > a.getBalance())
-            throw new InsufficientFundsException("Insufficient Balance");
-
-        a.setBalance(a.getBalance() - amount);
-        transactions.add(new Transaction("Withdraw", id, amount));
-        System.out.println("Amount Withdrawn");
-    }
+        throws AccountNotFoundException, InsufficientFundsException {
+    if (!accounts.containsKey(id))
+        throw new AccountNotFoundException("Account Not Found");
+    Account a = accounts.get(id);
+    if (amount > a.getBalance())
+        throw new InsufficientFundsException("Insufficient Balance");
+    a.setBalance(a.getBalance() - amount);
+    Transaction transaction =
+            new Transaction("Withdraw", id, amount);
+    transactions.add(transaction);
+    Statementservice.addTransaction(transaction);
+    System.out.println("Amount Withdrawn");
+}
 
     public void checkBalance(int id)
             throws AccountNotFoundException {
@@ -70,5 +65,26 @@ private ArrayList<Transaction> transactions = new ArrayList<>();
     for (Transaction t : transactions) {
         System.out.println(t);
     }
+}
+public void displayAccountsById() {
+    Statementservice.displayAccountsById();
+}
+
+public void displayAccountsByBalance() {
+    Statementservice.displayAccountsByBalance();
+}
+
+public void findCeilingAccount(int id) {
+    Statementservice.findCeilingAccount(id);
+}
+
+public void findFloorAccount(int id) {
+    Statementservice.findFloorAccount(id);
+}
+public void showStatement(
+        java.time.LocalDateTime start,
+        java.time.LocalDateTime end) {
+
+    Statementservice.displayTransactionsBetween(start, end);
 }
 }

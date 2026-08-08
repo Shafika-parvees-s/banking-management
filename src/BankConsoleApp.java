@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.time.LocalDateTime;
 
 public class BankConsoleApp {
 
@@ -19,7 +20,13 @@ public class BankConsoleApp {
             System.out.println("4.Check Balance");
             System.out.println("5.Close Account");
             System.out.println("6.Transaction History");
-            System.out.println("7.Exit");
+            System.out.println("7.Display Accounts By ID");
+            System.out.println("8.Display Accounts By Balance");
+            System.out.println("9.Find Ceiling Account");
+            System.out.println("10.Find Floor Account");
+            System.out.println("11.Transaction Statement");
+            System.out.println("12.Exit");
+
             System.out.print("Enter Choice : ");
             choice = sc.nextInt();
 
@@ -87,12 +94,59 @@ public class BankConsoleApp {
                         break;
 
                     case 6:
+
                         bank.showTransactions();
+
                         break;
+
                     case 7:
-                        System.out.println("Thank You");
+
+                        bank.displayAccountsById();
+
                         break;
+
+                    case 8:
+
+                        bank.displayAccountsByBalance();
+
+                        break;
+
+                    case 9:
+
+                        System.out.print("Enter Account ID : ");
+                        id = sc.nextInt();
+
+                        bank.findCeilingAccount(id);
+
+                        break;
+
+                    case 10:
+
+                        System.out.print("Enter Account ID : ");
+                        id = sc.nextInt();
+
+                        bank.findFloorAccount(id);
+
+                        break;
+
+                    case 11:
+                        sc.nextLine();
+                        System.out.print("Enter Start Date (yyyy-MM-dd) : ");
+                        String startDate = sc.nextLine();
+                        System.out.print("Enter End Date (yyyy-MM-dd) : ");
+                        String endDate = sc.nextLine();
+                        java.time.LocalDateTime start =java.time.LocalDate.parse(startDate).atStartOfDay();
+                        java.time.LocalDateTime end =java.time.LocalDate.parse(endDate).plusDays(1).atStartOfDay();
+                        bank.showStatement(start, end);
+                        break;
+                    case 12:
+
+                        System.out.println("Thank You");
+
+                        break;
+
                     default:
+
                         System.out.println("Invalid Choice");
                 }
 
@@ -102,7 +156,7 @@ public class BankConsoleApp {
 
             }
 
-        } while (choice != 7);
+        } while (choice != 12);
 
         sc.close();
     }
