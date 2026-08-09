@@ -35,7 +35,41 @@ public class Bank {
     Statementservice.addTransaction(transaction);
     System.out.println("Amount Withdrawn");
 }
+public void transfer(int fromId, int toId, double amount)
+        throws AccountNotFoundException, InsufficientFundsException {
 
+    if (!accounts.containsKey(fromId))
+        throw new AccountNotFoundException("Sender Account Not Found");
+
+    if (!accounts.containsKey(toId))
+        throw new AccountNotFoundException("Receiver Account Not Found");
+
+    if (fromId == toId) {
+        System.out.println("Cannot Transfer To Same Account");
+        return;
+    }
+
+    if (amount <= 0) {
+        System.out.println("Transfer Amount Must Be Greater Than Zero");
+        return;
+    }
+
+    Account sender = accounts.get(fromId);
+    Account receiver = accounts.get(toId);
+    if (amount > sender.getBalance())
+        throw new InsufficientFundsException("Insufficient Balance");
+    sender.setBalance(sender.getBalance() - amount);
+    receiver.setBalance(receiver.getBalance() + amount);
+    Transaction sentTransaction =
+            new Transaction("Transfer Sent", fromId, amount);
+    Transaction receivedTransaction =
+            new Transaction("Transfer Received", toId, amount);
+    transactions.add(sentTransaction);
+    transactions.add(receivedTransaction);
+    Statementservice.addTransaction(sentTransaction);
+    Statementservice.addTransaction(receivedTransaction);
+    System.out.println("Money Transferred Successfully");
+}
     public void checkBalance(int id)
             throws AccountNotFoundException {
 

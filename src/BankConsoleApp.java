@@ -13,20 +13,19 @@ public class BankConsoleApp {
 
         do {
 
-            System.out.println("\n===== SecureBank =====");
             System.out.println("1.Create Account");
             System.out.println("2.Deposit");
             System.out.println("3.Withdraw");
-            System.out.println("4.Check Balance");
-            System.out.println("5.Close Account");
-            System.out.println("6.Transaction History");
-            System.out.println("7.Display Accounts By ID");
-            System.out.println("8.Display Accounts By Balance");
-            System.out.println("9.Find Ceiling Account");
-            System.out.println("10.Find Floor Account");
-            System.out.println("11.Transaction Statement");
-            System.out.println("12.Exit");
-
+            System.out.println("4.Transfer Money");
+            System.out.println("5.Check Balance");
+            System.out.println("6.Close Account");
+            System.out.println("7.Transaction History");
+            System.out.println("8.Display Accounts By ID");
+            System.out.println("9.Display Accounts By Balance");
+            System.out.println("10.Find Ceiling Account");
+            System.out.println("11.Find Floor Account");
+            System.out.println("12.Transaction Statement");
+            System.out.println("13.Exit");
             System.out.print("Enter Choice : ");
             choice = sc.nextInt();
 
@@ -74,62 +73,45 @@ public class BankConsoleApp {
                         bank.withdraw(id, amount);
 
                         break;
-
                     case 4:
-
-                        System.out.print("Enter Account ID : ");
-                        id = sc.nextInt();
-
-                        bank.checkBalance(id);
-
+                        System.out.print("Enter Sender Account ID : ");
+                        int fromId = sc.nextInt();
+                        System.out.print("Enter Receiver Account ID : ");
+                        int toId = sc.nextInt();
+                        System.out.print("Enter Transfer Amount : ");
+                        double transferAmount = sc.nextDouble();
+                        bank.transfer(fromId, toId, transferAmount);
                         break;
-
                     case 5:
-
                         System.out.print("Enter Account ID : ");
                         id = sc.nextInt();
-
-                        bank.closeAccount(id);
-
+                        bank.checkBalance(id);
                         break;
-
                     case 6:
-
-                        bank.showTransactions();
-
+                        System.out.print("Enter Account ID : ");
+                        id = sc.nextInt();
+                        bank.closeAccount(id);
                         break;
-
                     case 7:
-
-                        bank.displayAccountsById();
-
+                        bank.showTransactions();
                         break;
-
                     case 8:
-
-                        bank.displayAccountsByBalance();
-
+                        bank.displayAccountsById();
                         break;
-
                     case 9:
-
-                        System.out.print("Enter Account ID : ");
-                        id = sc.nextInt();
-
-                        bank.findCeilingAccount(id);
-
+                        bank.displayAccountsByBalance();
                         break;
-
                     case 10:
-
                         System.out.print("Enter Account ID : ");
                         id = sc.nextInt();
-
-                        bank.findFloorAccount(id);
-
+                        bank.findCeilingAccount(id);
                         break;
-
                     case 11:
+                        System.out.print("Enter Account ID : ");
+                        id = sc.nextInt();
+                        bank.findFloorAccount(id);
+                        break;
+                    case 12:
                         sc.nextLine();
                         System.out.print("Enter Start Date (yyyy-MM-dd) : ");
                         String startDate = sc.nextLine();
@@ -139,25 +121,18 @@ public class BankConsoleApp {
                         java.time.LocalDateTime end =java.time.LocalDate.parse(endDate).plusDays(1).atStartOfDay();
                         bank.showStatement(start, end);
                         break;
-                    case 12:
-
+                    case 13:
                         System.out.println("Thank You");
-
                         break;
-
                     default:
-
                         System.out.println("Invalid Choice");
                 }
 
             } catch (Exception e) {
 
                 System.out.println(e.getMessage());
-
             }
-
-        } while (choice != 12);
-
+        } while (choice != 13);
         sc.close();
     }
 }
